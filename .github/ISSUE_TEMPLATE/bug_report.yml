@@ -1,0 +1,71 @@
+name: Bug report
+description: Сообщить об ошибке в md2docx
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что нашёл время сообщить! Чтобы я могла быстро воспроизвести проблему, **приложи `md2docx-diagnostic-*.zip`** — собери его в приложении (боковая панель → «Диагностика для bug report»). Внутри: логи, redacted-конфиг (без API-ключей), system info, последние неудавшиеся конвертации.
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия md2docx
+      description: "Из `Help → About` или из имени установленного файла."
+      placeholder: "v0.1.0-beta1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Операционная система
+      options:
+        - Linux (Ubuntu/Debian)
+        - Linux (другой дистрибутив)
+        - macOS Intel (x64)
+        - macOS Apple Silicon (arm64)
+        - Windows 10
+        - Windows 11
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Что ты делал, что ожидал увидеть, что увидел вместо этого.
+      placeholder: |
+        1. Открыла example_content.md
+        2. Нажала «Конвертировать»
+        3. Ожидала docx, но получила ошибку «...»
+    validations:
+      required: true
+
+  - type: textarea
+    id: input-md
+    attributes:
+      label: Минимальный markdown для воспроизведения
+      description: Если ошибка связана с конкретным содержимым — приложи минимальный кусок markdown, который её триггерит.
+      render: markdown
+    validations:
+      required: false
+
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Diagnostic.zip
+      description: Перетащи `md2docx-diagnostic-*.zip` сюда (drag & drop в браузере). Без него причину чаще всего невозможно установить.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Я проверила, что такой issue ещё не создан.
+          required: true
+        - label: В diagnostic.zip нет приватных данных, которыми я не готова поделиться (если есть — отредактируй файлы перед прикреплением).
+          required: false
